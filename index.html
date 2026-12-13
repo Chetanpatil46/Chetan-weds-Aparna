@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aparna &amp; Chetan | Wedding Invitation</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #39060d; color: #ffe2a0; font-family: Georgia, serif; }
+.screen { min-height: 100svh; display: grid; place-items: center; padding: 8px; }
+[hidden] { display: none !important; }
+.art { position: relative; width: min(100%, 1024px); }
+.art img { display: block; width: 100%; height: auto; }
+.hotspot { position: absolute; background: transparent; border: 0; cursor: pointer; border-radius: 20px; -webkit-tap-highlight-color: transparent; }
+.hotspot:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+#openBtn { left: 29%; top: 89.5%; width: 42%; height: 8%; }
+#envelopeBtn { left: 28%; top: 68%; width: 44%; height: 21%; }
+#mapBtn { left: 32%; top: 76%; width: 36%; height: 6%; }
+.opening { animation: leave .65s ease forwards; }
+.reveal { animation: reveal .8s ease both; }
+@keyframes leave { to { opacity: 0; transform: scale(1.025); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .opening, .reveal { animation: none; } }
+</style>
+</head>
+<body>
+<section id="cover" class="screen">
+  <div class="art">
+    <img src="cover.webp" alt="Golden Lord Ganesha. A royal celebration of love. Wedding invitation: Aparna and Chetan. Two hearts, one beautiful journey.">
+    <button id="envelopeBtn" class="hotspot" aria-label="Open wedding envelope"></button>
+    <button id="openBtn" class="hotspot" aria-label="Open your invitation"></button>
+  </div>
+</section>
+<section id="invitation" class="screen" hidden>
+  <div class="art">
+    <img src="invitation.webp" alt="With the blessings of our families, you are invited to the wedding of Aparna and Chetan on Monday, 28 December 2026, at Surya Hall, Gadhinglaj, Maharashtra. With love and blessings, Patil and Ajagekar families.">
+    <a id="mapBtn" class="hotspot" href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Hall+Gadhinglaj+Maharashtra" target="_blank" rel="noopener noreferrer" aria-label="View venue on Google Maps"></a>
+  </div>
+</section>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<script>
+const cover = document.getElementById('cover');
+const invitation = document.getElementById('invitation');
+const music = document.getElementById('music');
+let opened = false;
+function openInvitation() {
+  if (opened) return;
+  opened = true;
+  music.play().catch(error => console.log('Music unavailable:', error));
+  cover.classList.add('opening');
+  setTimeout(() => {
+    cover.hidden = true;
+    invitation.hidden = false;
+    invitation.classList.add('reveal');
+    window.scrollTo(0, 0);
+    document.getElementById('mapBtn').focus({preventScroll: true});
+  }, 650);
+}
+document.getElementById('openBtn').addEventListener('click', openInvitation);
+document.getElementById('envelopeBtn').addEventListener('click', openInvitation);
+</script>
+</body>
+</html>
